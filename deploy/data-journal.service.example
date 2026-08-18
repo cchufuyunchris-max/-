@@ -1,0 +1,21 @@
+[Unit]
+Description=Data Journal Typesetting Tool
+After=network.target
+
+[Service]
+Type=simple
+User=datajournal
+Group=datajournal
+WorkingDirectory=/opt/data-journal-typesetter
+Environment=DATA_JOURNAL_BIND=127.0.0.1:8765
+Environment=DATA_JOURNAL_WORKERS=1
+Environment=DATA_JOURNAL_JOB_RETENTION_HOURS=24
+ExecStart=/opt/data-journal-typesetter/deploy/start-server.sh
+Restart=on-failure
+RestartSec=5
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
+

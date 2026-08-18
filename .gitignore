@@ -1,0 +1,22 @@
+# Runtime uploads and generated documents (may contain unpublished manuscripts)
+data-journal-tool/jobs/
+
+# Local QA artifacts and generated samples
+analysis/
+outputs/
+
+# Python / virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+
+# Local deployment secrets and logs
+.env
+*.log
+

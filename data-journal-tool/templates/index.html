@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数据期刊出版排版台</title>
+  <meta name="description" content="中国科学数据终稿排版与出版前质检工具">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="brand">
+        <span class="brand-mark">CSD</span>
+        <span>出版工作台</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">DOCX · 确定性排版 · 自动质检</p>
+          <h1>把终版稿件，稳定转换为出版终稿</h1>
+          <p class="lede">所有标题、蓝条、编号、专题栏与出版元数据均按标准稿固定执行。先识别稿件，再确认信息，最后生成可下载的 Word 终稿。</p>
+        </div>
+        <div class="rule-card">
+          <span>固定规则</span>
+          <strong>2026 = 第 11 卷</strong>
+          <p>一年 4 期 · 每 3 个月一期</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="steps" aria-label="处理步骤">
+      <div class="step active" data-step="1"><b>01</b><span>上传并识别</span></div>
+      <div class="step" data-step="2"><b>02</b><span>确认出版信息</span></div>
+      <div class="step" data-step="3"><b>03</b><span>生成与质检</span></div>
+    </section>
+
+    <nav class="mode-tabs" aria-label="排版模式">
+      <button class="mode-tab active" id="singleMode" type="button">单篇排版</button>
+      <button class="mode-tab" id="batchMode" type="button">批量排版</button>
+    </nav>
+
+    <section class="panel upload-panel" id="uploadPanel">
+      <div class="section-heading">
+        <div>
+          <span class="kicker">第一步</span>
+          <h2>上传终版 Word 稿件</h2>
+        </div>
+        <span class="status-chip">仅支持 DOCX</span>
+      </div>
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="manuscript" accept=".docx">
+        <span class="upload-icon">W</span>
+        <strong id="uploadTitle">拖入文件，或点击选择</strong>
+        <span id="uploadHint">文件不会上传到互联网，只在本机处理</span>
+      </label>
+      <button class="primary wide" id="inspectBtn" disabled>识别稿件信息</button>
+    </section>
+
+    <section class="panel hidden" id="batchPanel">
+      <div class="section-heading">
+        <div>
+          <span class="kicker">批量模式</span>
+          <h2>Excel 驱动批量排版</h2>
+        </div>
+        <a class="status-chip template-link" href="/static/批量排版元数据模板.xlsx" download>下载 Excel 模板</a>
+      </div>
+      <div class="batch-guide">
+        <span>1</span><p>下载模板，每篇稿件填写一行。</p>
+        <span>2</span><p>上传填写后的 Excel 和全部 DOCX。</p>
+        <span>3</span><p>程序按文件名匹配并生成 ZIP。</p>
+      </div>
+      <div class="batch-inputs">
+        <label class="file-card">
+          <input type="file" id="batchMetadata" accept=".xlsx">
+          <b>Excel 元数据</b>
+          <span id="batchMetadataName">选择填写后的模板</span>
+        </label>
+        <label class="file-card">
+          <input type="file" id="batchManuscripts" accept=".docx" multiple>
+          <b>Word 稿件</b>
+          <span id="batchManuscriptsName">可一次选择多份 DOCX</span>
+        </label>
+      </div>
+      <button class="primary wide" id="batchBuildBtn" disabled>开始批量排版</button>
+    </section>
+
+    <form class="panel hidden" id="metadataPanel">
+      <div class="section-heading">
+        <div>
+          <span class="kicker">第二步</span>
+          <h2>确认出版信息</h2>
+        </div>
+        <span class="status-chip success" id="inspectStatus">识别完成</span>
+      </div>
+
+      <div class="form-section">
+        <h3>稿件与专题</h3>
+        <div class="field span-2">
+          <label for="title">中文题名</label>
+          <input id="title" name="title" required>
+        </div>
+        <div class="field">
+          <label for="running_title">页眉短标题</label>
+          <input id="running_title" name="running_title" placeholder="例如：2019-2020" required>
+        </div>
+        <div class="field">
+          <label for="classification">文献分类</label>
+          <input id="classification" name="classification" placeholder="例如：农学" required>
+        </div>
+        <div class="field span-2 toggle-line">
+          <label class="switch"><input type="checkbox" id="topic_enabled" checked><span></span></label>
+          <div><strong>属于专题</strong><small>关闭后自动删除首页专题标签</small></div>
+        </div>
+        <div class="field span-2" id="topicNameField">
+          <label for="topic_name">专题名称</label>
+          <input id="topic_name" name="topic_name" required>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>标识符与日期</h3>
+        <div class="field"><label for="article_doi">论文 DOI</label><input id="article_doi" required></div>
+        <div class="field"><label for="article_cstr">论文 CSTR</label><input id="article_cstr" required></div>
+        <div class="field span-2"><label for="dataset_doi">数据集 DOI</label><input id="dataset_doi" required></div>
+        <div class="field"><label for="received_date">收稿日期</label><input id="received_date" placeholder="YYYY-MM-DD" required></div>
+        <div class="field"><label for="accepted_date">录用日期</label><input id="accepted_date" placeholder="YYYY-MM-DD 或 YYYY-**-**" required></div>
+        <div class="field"><label for="online_date">网络出版日期</label><input id="online_date" value="2026-**-**" required></div>
+        <div class="field computed"><label>自动计算卷期</label><output id="volumeIssue">2026 年 · 第 11 卷 · 期号待定</output></div>
+      </div>
+
+      <div class="form-section">
+        <h3>数据通信作者</h3>
+        <div class="field"><label for="author_name">姓名</label><input id="author_name" required></div>
+        <div class="field"><label for="author_email">邮箱</label><input id="author_email" type="email" required></div>
+        <div class="field span-2"><label for="email_aliases">稿件中的旧邮箱或别名</label><textarea id="email_aliases" rows="2" placeholder="每行一个；生成时统一替换为确认邮箱"></textarea></div>
+      </div>
+
+      <div class="form-section">
+        <h3>引用信息</h3>
+        <div class="field span-2"><label for="citation_authors">引用作者</label><input id="citation_authors" placeholder="例如：顾峰雪, 王芮孜, 周子朝, 等" required></div>
+        <div class="field"><label for="dataset_version">数据集版本</label><input id="dataset_version" value="V1" required></div>
+        <div class="field"><label for="dataset_year">数据集发布年份</label><input id="dataset_year" value="2026" required></div>
+        <div class="field span-2"><label for="access_date">数据访问日期</label><input id="access_date" placeholder="YYYY-MM-DD" required></div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="secondary" id="resetBtn">重新上传</button>
+        <button type="submit" class="primary" id="buildBtn">生成出版终稿</button>
+      </div>
+    </form>
+
+    <section class="panel hidden result-panel" id="resultPanel">
+      <div class="result-badge">✓</div>
+      <span class="kicker">第三步</span>
+      <h2>终稿已生成并通过质检</h2>
+      <p>内容覆盖与固定版式门禁均已通过，可以下载 Word 终稿。</p>
+      <div class="checks" id="checks"></div>
+      <div class="action-row centered">
+        <button class="secondary" type="button" id="nextBtn">排版下一份</button>
+        <a class="secondary button-link" id="reportLink">下载质检报告</a>
+        <a class="primary button-link" id="downloadLink">下载出版终稿</a>
+      </div>
+    </section>
+
+    <section class="panel hidden result-panel" id="batchResultPanel">
+      <div class="result-badge">✓</div>
+      <span class="kicker">批量任务完成</span>
+      <h2 id="batchResultTitle">批量终稿已生成</h2>
+      <p id="batchResultText"></p>
+      <div class="action-row centered">
+        <button class="secondary" type="button" id="nextBatchBtn">排版下一批</button>
+        <a class="primary button-link" id="batchDownloadLink">下载 ZIP 文件</a>
+      </div>
+    </section>
+
+    <div class="toast hidden" id="toast" role="status"></div>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

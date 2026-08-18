@@ -1,0 +1,4 @@
+interface:
+  display_name: "数据期刊出版排版"
+  short_description: "将终版数据论文稿件排版为标准出版级 Word 文档"
+  default_prompt: "Use $data-journal-typesetter to format my final data-journal manuscript into a publication-ready Word document."
