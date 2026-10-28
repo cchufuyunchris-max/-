@@ -360,7 +360,12 @@ def execute_build(job_dir: Path, payload: dict, inspection: dict) -> tuple[dict,
         encoding="utf-8",
     )
     if not report["passed"]:
-        raise ValueError("版式门禁未通过")
+        failed = [
+            item["name"]
+            for item in layout["checks"]
+            if not item["passed"]
+        ]
+        raise ValueError("版式门禁未通过：" + "、".join(failed))
     return report, output
 
 
