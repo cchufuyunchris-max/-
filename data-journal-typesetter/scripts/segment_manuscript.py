@@ -54,7 +54,7 @@ def anchor_for(text, allow_english_front=True):
         return "english_profile"
     if compact in {"引言", "引言："}:
         return "body"
-    if compact.startswith("数据作者分工职责"):
+    if compact.startswith(("数据作者分工职责", "作者分工职责")):
         return "author_contributions"
     if compact in {"参考文献", "参考文献："}:
         return "references"

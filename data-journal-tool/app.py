@@ -88,6 +88,8 @@ def readable_process_error(error: subprocess.CalledProcessError) -> str:
         return "未能识别英文题名与摘要区，请检查英文题名、Abstract 和 Keywords 是否完整。"
     if "duplicate_anchor_segments" in raw:
         return "稿件中检测到重复的标准分区标题，请检查 Profile、引言或参考文献标题。"
+    if "author_contributions" in raw:
+        return "未识别作者分工部分，请确认标题使用“作者分工职责”或“数据作者分工职责”。"
     return "稿件结构识别未通过。请检查中英文题名、Profile、引言、作者分工和参考文献是否齐全。"
 
 
